@@ -1,0 +1,116 @@
+.user-list-container {
+  h2 {
+    margin-bottom: 24px;
+    color: #333;
+  }
+}
+
+.filter-section {
+  margin-bottom: 24px;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  
+  p {
+    margin-top: 16px;
+    color: #666;
+  }
+}
+
+.user-table {
+  width: 100%;
+  
+  .mat-column-actions {
+    width: 150px;
+    text-align: center;
+  }
+  
+  tr.selected {
+    background-color: rgba(63, 81, 181, 0.1);
+  }
+}
+
+.role-badge {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      margin-right: 4px;
+    }
+    
+    &.badge-admin {
+      background-color: #e3f2fd;
+      color: #1976d2;
+    }
+    
+    &.badge-user {
+      background-color: #e8f5e9;
+      color: #388e3c;
+    }
+    
+    &.badge-guest {
+      background-color: #fff3e0;
+      color: #f57c00;
+    }
+  }
+}
+
+.status-active, .status-inactive {
+  display: inline-flex;
+  align-items: center;
+  
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    margin-right: 4px;
+  }
+}
+
+.status-active {
+  color: #4caf50;
+}
+
+.status-inactive {
+  color: #f44336;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px;
+  color: #999;
+  
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+}
+
+.user-details-card {
+  margin-top: 24px;
+  max-width: 400px;
+  
+  .detail-row {
+    margin-bottom: 8px;
+    
+    strong {
+      color: #666;
+    }
+  }
+}
