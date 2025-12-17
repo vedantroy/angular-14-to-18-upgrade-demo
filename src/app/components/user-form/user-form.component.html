@@ -5,73 +5,87 @@
   </mat-card-header>
   
   <mat-card-content>
-    <!-- Success Message -->
-    <div *ngIf="submitSuccess" class="alert alert-success">
-      <mat-icon>check_circle</mat-icon>
-      User created successfully!
-    </div>
+    <!-- Success Message - Angular 18 @if syntax -->
+    @if (submitSuccess) {
+      <div class="alert alert-success">
+        <mat-icon>check_circle</mat-icon>
+        User created successfully!
+      </div>
+    }
 
-    <!-- Error Message -->
-    <div *ngIf="submitError" class="alert alert-error">
-      <mat-icon>error</mat-icon>
-      {{ submitError }}
-    </div>
+    <!-- Error Message - Angular 18 @if syntax -->
+    @if (submitError) {
+      <div class="alert alert-error">
+        <mat-icon>error</mat-icon>
+        {{ submitError }}
+      </div>
+    }
 
     <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
-      <!-- Name Field -->
+      <!-- Name Field - Angular 18 @if syntax for mat-error -->
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Name</mat-label>
         <input matInput formControlName="name" placeholder="Enter user name">
         <mat-icon matPrefix>person</mat-icon>
-        <mat-error *ngIf="nameControl.invalid">
-          {{ getErrorMessage('name') }}
-        </mat-error>
+        @if (nameControl.invalid) {
+          <mat-error>{{ getErrorMessage('name') }}</mat-error>
+        }
         <mat-hint>Minimum 2 characters</mat-hint>
       </mat-form-field>
 
-      <!-- Email Field -->
+      <!-- Email Field - Angular 18 @if syntax for mat-error -->
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Email</mat-label>
         <input matInput formControlName="email" placeholder="Enter email address" type="email">
         <mat-icon matPrefix>email</mat-icon>
-        <mat-error *ngIf="emailControl.invalid">
-          {{ getErrorMessage('email') }}
-        </mat-error>
+        @if (emailControl.invalid) {
+          <mat-error>{{ getErrorMessage('email') }}</mat-error>
+        }
       </mat-form-field>
 
-      <!-- Role Selection -->
+      <!-- Role Selection - Angular 18 @for syntax -->
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Role</mat-label>
         <mat-select formControlName="role">
-          <mat-option *ngFor="let role of roles" [value]="role.value">
-            {{ role.label }}
-          </mat-option>
+          @for (role of roles; track role.value) {
+            <mat-option [value]="role.value">
+              {{ role.label }}
+            </mat-option>
+          }
         </mat-select>
         <mat-icon matPrefix>badge</mat-icon>
-        <mat-error *ngIf="roleControl.invalid">
-          {{ getErrorMessage('role') }}
-        </mat-error>
+        @if (roleControl.invalid) {
+          <mat-error>{{ getErrorMessage('role') }}</mat-error>
+        }
       </mat-form-field>
 
-      <!-- Active Status Toggle -->
+      <!-- Active Status Toggle - Angular 18 @if/@else syntax -->
       <div class="toggle-container">
         <mat-slide-toggle formControlName="isActive" color="primary">
-          <span *ngIf="userForm.controls.isActive.value">Active</span>
-          <span *ngIf="!userForm.controls.isActive.value">Inactive</span>
+          @if (userForm.controls.isActive.value) {
+            <span>Active</span>
+          } @else {
+            <span>Inactive</span>
+          }
         </mat-slide-toggle>
       </div>
 
-      <!-- Form Actions -->
+      <!-- Form Actions - Angular 18 @if/@else syntax -->
       <div class="form-actions">
         <button mat-raised-button type="button" (click)="resetForm()" [disabled]="isSubmitting">
           <mat-icon>refresh</mat-icon>
           Reset
         </button>
         <button mat-raised-button color="primary" type="submit" [disabled]="isSubmitting || userForm.invalid">
-          <mat-spinner *ngIf="isSubmitting" diameter="20"></mat-spinner>
-          <mat-icon *ngIf="!isSubmitting">save</mat-icon>
-          <span *ngIf="!isSubmitting">Create User</span>
-          <span *ngIf="isSubmitting">Creating...</span>
+          @if (isSubmitting) {
+            <mat-spinner diameter="20"></mat-spinner>
+            <span>Creating...</span>
+          } @else {
+            <ng-container>
+              <mat-icon>save</mat-icon>
+              <span>Create User</span>
+            </ng-container>
+          }
         </button>
       </div>
     </form>
